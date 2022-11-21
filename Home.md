@@ -3,8 +3,8 @@ Welcome to the CCNA wiki!
 Elements of good network design:
 
 1.Cost
-2.Speed - 
- 2 Side 
+2.Speed  
+  2 Side 
    - LAN -Local Area Network - Interconnection of network devices provided by company.
        - Lan Ingredient
          - Switches
