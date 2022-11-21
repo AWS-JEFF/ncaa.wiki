@@ -1,4 +1,4 @@
-Welcome to the ncaa wiki!
+Welcome to the CCNA wiki!
 
 Elements of good network design:
 
