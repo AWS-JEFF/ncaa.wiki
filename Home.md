@@ -2,8 +2,30 @@ Welcome to the CCNA wiki!
 
 Elements of good network design:
 
-1.Cost
-2.Speed  
+1. Cost
+2. Speed  
+3. Availability - Measure of how available your network is 
+                - Measure of network uptime
+4  Reliability  - The quality of performing consistently well
+5  Scalability  - Capability to adapt to network growth 
+6. Security 
+     Software - Configure firewall to avoid network intruders
+     Hardware - Network devices security
+7. Topology     - Interconnection of network devices via network diagram 
+
+REDUNCANCY - Having at least two of everything
+
+   % availability = time operating - time offline / time operating
+
+  HIERARCHICAL NETWORK DESIGN
+ MAIN AND BACKUP - CORE - BACKUP CORE switch - distribution switch -distribution switch backup - access switch - access switch backup - end devices
+
+4 Steps to have High Availability network 
+   - Hierarchical network design
+   - Devices redundancy
+   - Link hardening / Bundling Technology
+   - FIRST HUB REDUNDACY PROTOCOL 
+
   2 Side 
    - LAN -Local Area Network - Interconnection of network devices provided by company.
        - Lan Ingredient
