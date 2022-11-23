@@ -128,13 +128,13 @@ Ways to Conserve IP Addresses
   Class C = 192.168.0.0/24 - 192.168.255.0/24 = 254 
 2 Classless Addressing 
 
-Subnetting by Network Requirement
+Subnetting by Network Requirement Class C
 Sample - 192.168.50.0/24 Subnet into 10 Networks
 Step 1. Check the network required? Ans. 10 nets 
 Step 2. How many bits? - Convert to binary - Check where the network get the 1 and add the remaining Answer = 4 bits
 Step 3. Get New Subnet Mask (NSM) = current subnet mask + bits --> /24 + 4 bits = /28 
                                                                               LF= 255.255.255.240
-Step 4. Get the increment = Binary value Ans = 16
+Step 4. Get the increment = Binary value of NSM Ans = 16
 Step 5. Get the Range
      5.1 Copy Classful network address base on class
      5.0 Add increment to octet where subnet mask stops
@@ -149,6 +149,65 @@ Range = 192.168.50.0 ---- 192.168.50.15 - .1 -- .14 = usable IP address
       = 192.168.50.32 --- 192.168.50.47 - .33 - .46 = usable IP address
       = 192.168.50.48 --- 192.168.50.64 - 
 until   192.168.50.48 --- 192.168.50.255 - Stop when you reach the current subnet mask base on octet
+Actual Network = 2 ** (NSM - CSM) 
+               = 2 **(/28 - /24)
+               = 2 ** 4 
+               = 16 Actual Network
+Usable Host = 2 **(32bits - NSM) - 2 
+            = 2 **(32bits - /28) -2 
+            = 2 ** 4 - 2 
+            = 16 - 2 
+            = 14 UH
+
+Subnetting by Network Requirement Class B
+172.16.0.0/16,  1500 Networks
+Network = 1500
+Bits = 11 bits   hint* if required Network is > 128, 128 ** 2 until you achieve the first 1 then add up = 128 256 512 1024 2048 
+NSM = Current subnet Mask + bits 
+    = 16 + 11
+    = 27 NSM
+LF  = 255.255.255.224
+Increment = Binary value of NSM
+          = 32
+Range = 172.16.0.0 --   172.16.0.31  --  .1 -- .30 = Usable IP add
+        172.16.0.32 --  172.16.0.63  --  .31 --.62 = Usable IP add
+        172.16.0.64 --  172.16.0.95  --  .65 --.94 = Usable IP add 
+        172.16.0.96 --
+               Until   172.16.255.255
+Actual Network = 2 ** (NSM - CSM)
+               = 2 ** (27 - 16)
+               = 2 ** 11
+               = 2048 Actual Network
+Usable Host = 2 ** (32 bits - NSM) - 2
+            = 2 ** (32 bits - 27) - 2
+            = 2 ** 5 - 2
+            = 32 - 2
+            = 30 Usable Host
+
+Subnetting by Network Requirement Class A
+10.0.0.0/8 3500 Networks
+Network = 3500
+Bits = 12 bits   --- 128 ** 2 until you get the first 1 
+NSM = CSM + bits
+    = /8 + 12 bits
+    = /20
+LF  = 255.255.240.0
+Increment = Binary value of NSM
+          = 16
+Range = 10.0.0.0 ---- 10.0.15.255 =  0.1 --- 15.254 = Usable IP add 
+        10.0.16.0 --- 10.0.31.255 =  16.1 -- 31.254 = Usable IP add
+        10.0.32.0 --- 10.0.47.255 =  32.1 -- 47.254 = Usable IP add
+        10.0.48.0 --- 10.0.63.255 =  48.1 -- 63.254 = Usable IP add
+        10.0.64.0
+Actual Network = 2 ** (NSM - CSM)
+               = 2 ** (/20 - 8)
+               = 2 ** 12
+               = 4096 Actual Network
+Usable Host = 2 ** (32 bits - NSM) - 2
+            = 2 ** (32 bits - /20) - 2
+            = 2 ** 12 - 2
+            = 4096 - 2
+            = 4094 Usable host
 Subnetting - Alter the value the subnet mask to fit the requirement
    Subnetting Objectives
   1. Subnet by Network Requirement
