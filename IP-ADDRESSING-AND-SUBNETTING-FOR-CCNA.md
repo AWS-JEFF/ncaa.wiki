@@ -53,5 +53,104 @@ A E = 10 14  > 1 0 1 0  1 1 1 0  > 160 14 = 174
 7 F =  7 15  > 0 1 1 1  1 1 1 1  > 112 15 = 127
 9 5 =  9  5  > 1 0 0 1  0 1 0 1  > 144  5 = 149  
 
+Decimal to Hexadecimal Conversion
+*Always convert back to binary 
+Decimal > Binary
+Binary  > Semi-decimal
+Semi-decimal > Hexadecimal
 
+ 187 > 1 0 1 1  1 0 1 1 > 11 11 =  BB         72 > 0 1 0 0  1 0 0 0 > 4 8 = 48                100 > 0 1 1 0  0 1 0 0 > 6  4 = 64
+-128                                         -64                                             - 64
+= 59                                         = 8                                             = 36 
+- 32                                         - 8                                             - 32  
+= 27                                         = 0                                             =  4
+- 16                                                                                         -  4 
+= 11                                                                                         =  0
+-  8
+=  3
+-  2
+=  1
+-  1
+=  0
+
+IPv4 Address Structure
+8 bit = 1 octet 
+
+IP Address classes
+Class       Ranges    N = Network add H = Host add                201.60.45.81  -> IP address      Network Address                Broadcast Address
+  A       0   -> 127   N H H H                                     N   N  N  H                       N = copy address H = 0        N = Copy add H = 255 
+  B       128 -> 191   N N H H                                    201.60.45.0  = Network Address
+  C       192 -> 223   N N N H                                    201.60.45.255 = Broadcast Address                           
+ D & E    224 -> 255                                              
+                                                                  192.168.1.1  -> IP address                 172.16.42.101  -> IP address
+                                                                   N   N  N H                                  N  N  H  H
+                                                                  192.168.1.0  -> Network Address            172.16.0.0     -> Network Address
+                                                                  192.168.1.255 -> Broadcast Address         170.16.255.255 -> Broadcast Address
+
+SUBNETS MASKS - Points to Network bits
+CIDR - Classless InterDomain Routing
+
+Class       Ranges    N = Network add H = Host add   Subnet Mask Long Format     Subnet Mask CIDR slash/format          LEGEND* N = 255 H = 0     
+  A       0   -> 127   N H H H                        255.0.0.0                     /8                                   number of N * 8 = Subnet Mask
+  B       128 -> 191   N N H H                        255.255.0.0                   /16                                              CIDR slash/format      
+  C       192 -> 223   N N N H                        255.255.255.0                 /24                   
+ D & E    224 -> 255                     
+
+
+CLASSES OF IP ADDRESES
+1. Classful - Strictly follows IP Addresses Classes
+2. Classless - Does not follow IP Addresses Classes
+             - Subnetted
+IPv4 = 32 bits
+IPv6 = 128 bits
+# of IP addresses = 2 ** numbers of zeroes remaining in Subnet Mask - 2
+Class                                                               legend* numbers of zeroes remaining in subnet mask = numbers of H * 8
+ A     N H H H  = 2 ** 24 - 2 = 16 million +                                     H = 0 
+ B     N N H H  = 2 ** 16 - 2 = 65,534 
+ C     N N N H  = 2 **  8 - 2 =  254
+
+IANA - Internet Assigned Numbers Authority
+    _____________|______________
+          |                |
+Internet Corporation      Regional Internet 
+for assigned names and        Registry (RIR)
+number (ICAN)                        |--ARIN = American Registry for Internet Number
+          |                          |--APNIC = Asia Pacific Network Information Centre
+-Domain Name Registration            |--AFRINIC = African Network Information Centre
+-Association of Public IP            |--LACNIC = Latin America Caribbean Network Information Centre
+Addresses to its Domain Name         |--RIPE NCC = Reseaux IP Europeens Network Coordination Centre 
+
+Ways to Conserve IP Addresses
+1. Public and Private Network
+     Reserved Private Network Ranges
+  Class A = 10.0.0/8  = 16 million +
+  Class B = 172.16.0.0/16 - 172.31.0.0/16 = 65,534
+  Class C = 192.168.0.0/24 - 192.168.255.0/24 = 254 
+2 Classless Addressing 
+
+Subnetting by Network Requirement
+Sample - 192.168.50.0/24 Subnet into 10 Networks
+Step 1. Check the network required? Ans. 10 nets 
+Step 2. How many bits? - Convert to binary - Check where the network get the 1 and add the remaining Answer = 4 bits
+Step 3. Get New Subnet Mask (NSM) = current subnet mask + bits --> /24 + 4 bits = /28 
+                                                                              LF= 255.255.255.240
+Step 4. Get the increment = Binary value Ans = 16
+Step 5. Get the Range
+     5.1 Copy Classful network address base on class
+     5.0 Add increment to octet where subnet mask stops
+
+Network = 10 network
+Bits = 4 bits
+NSM =  /24 + 4 bits = /28
+  LF = 255.255.255.240
+Increment = 16 
+Range = 192.168.50.0 ---- 192.168.50.15 - .1 -- .14 = usable IP address
+      = 192.168.50.16 --- 192.168.50.31 - .17 - .30 = usable IP address
+      = 192.168.50.32 --- 192.168.50.47 - .33 - .46 = usable IP address
+      = 192.168.50.48 --- 192.168.50.64 - 
+until   192.168.50.48 --- 192.168.50.255 - Stop when you reach the current subnet mask base on octet
+Subnetting - Alter the value the subnet mask to fit the requirement
+   Subnetting Objectives
+  1. Subnet by Network Requirement
+  2. Subnet by Host Requirement
 
