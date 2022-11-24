@@ -208,8 +208,186 @@ Usable Host = 2 ** (32 bits - NSM) - 2
             = 2 ** 12 - 2
             = 4096 - 2
             = 4094 Usable host
+
+Subnetting by Host Requirement Class C
+192.168.10.0/24  50 hosts subnet
+Host = 50
+Bits = 6 bits
+NSM = 32 - bits
+    = 32 - 6 bits
+    = /26
+LF  = 255.255.255.192
+Increment = Binary value of NSM
+          = 64
+Range = 192.168.10.0    ----- 192.168.10.63  ----- 10.1 ---- 10.62 Usable IP address
+        192.168.10.64   ----- 192.168.10.67        10.64 --- 10.66
+        192.168.10.128  ----- 192.168.10.191       10.129 -- 10.190
+        192.168.10.192  ----- 192.168.10.255       10.193 -- 10.254
+Actual Network = 2 ** (/26 - 24)
+               = 2 ** 2
+               = 4 Actual network
+Usable Host  = 2 ** (32bit - 26) - 2
+             = 2 ** 6 - 2
+             = 64 - 2
+             = 62 Usable host
+
+Subnetting by Host Requirement Class B
+172.50.0.0/16 2000 Host per subnets
+Host = 2000
+Bits =  11 bits
+NSM = 32 - bits
+    = 32 - 11
+    = /21
+LF = 255.255.248.0
+Increment = Binary value of NSM
+          = 8
+Range = 172.50.0.0  ------  172.50.7.255    ----- 0.1 ---- 7.254 Usable IP address
+        172.50.8.0          172.50.15.255         8.1      15.254
+        172.50.16.0         172.50.23.255         16.1     23.254
+        172.50.24.0         172.50.31.255         24.1     31.254
+        172.50.32.0
+Actual Network = 2 ** (/21 - 16 )
+               = 2 ** 5
+               = 32 Actual Network
+Usable Host = 2 ** (32 bits - 21) - 2
+            = 2 ** 11 - 2
+            = 2048 - 2
+            = 2046 Usable Host
+
+Subnetting by Host Requirement Class A
+50.0.0.0/8 3000 hosts per subnets
+Host = 3000
+Bits =  12 bits
+NSM = 32bit - bits
+    = 32 - 12
+    = /20
+LF = 255.255.240.0
+Increment = 16
+Range = 50.0.0.0  -------- 50.0.15.255  ----- 0.1 -----15.254  Usable IP Address
+        50.0.16.0          50.0.31.255        16.1     31.254
+        50.0.32.0          50.0.47.255        32.1     47.254
+        50.0.48.0          50.0.63.255        48.1     63.254
+        50.0.64.0
+Actual Network = 2 ** (/20 - 8 )
+               = 2 ** 12
+               = 4096 Actual network
+Usable Host = 2 ** (32bit - 20) -2
+            = 2 ** 12 - 2
+            = 4096 -2
+            = 4094 Usable Host
+IP SUBNET ZERO = The first subnet range of Network
+            = 50.0.0.0  -------- 50.0.15.255
+NO IP SUBNET ZERO = The first subnet range of Network that disregard the range start with zero
+            = 50.0.16.0          50.0.31.255
 Subnetting - Alter the value the subnet mask to fit the requirement
    Subnetting Objectives
   1. Subnet by Network Requirement
   2. Subnet by Host Requirement
 
+RESERVED AND CAN'T BE ASSSIGNED ADDRESSES
+1. Network Address
+2. Broadcast Address
+3. Loopback IP / Loopback Network
+       - 127.0.0.1/8 - used for self testing
+       - 127.0.0.0/8 - use for self testing
+4. Subnet Zero
+       - 0.0.0.0/0
+5.APIPA Network = Automatic IP Addressing
+       - 192.254.0.0/16
+
+VARIABLE LENGTH SUBNET MASK (VLSM)
+- Subnetting subnets to use multiple masks for different subnets of a single Class A B or C network
+172.16.0.0/16, 100,50,25,2,2,2
+Host = 100
+Bits = 7
+NSM = 32bits -bits = 32 - 7 = /25
+FL = 255.255.255.128
+Increment = 128
+Range = 172.16.0.0   ------ 172.16.0.127 
+        172.16.0.128 -- this will the starting range for the second host
+
+HOST = 50
+BITS = 6
+NSM = 32 BITS - BITS = 32 - 6 = /26
+FL = 255.255.255.64
+INCREMENT = 64
+RANGE = 172.16.0.128 ----  172.16.0.191/26
+        172.16.0.192  --- this will be the starting range for 3rd host
+
+HOST = 25
+BITS = 5
+NSM = 32BITS - BITS = 32 - 5 = /27
+LF = 255.255.255.32
+INCREMENT = 32
+RANGE = 172.16.0.192 --- 172.16.0.191/27    
+        172.16.0.224 --- THIS WILL BE THE STARTING RANGE FOR 4TH HOST
+
+HOST = 2
+BITS = 2
+NSM = 32BITS - BITS = 32 - 2 = /30
+LF = 255.255.255.252
+INCREMENT = 4
+RANGE = 172.16.0.224 ---- 172.16.0.227/30
+        172.16.0.228 ---- 172.16.0.331/30
+        172.16.0.332 ---- 172.16.0.335/30
+        172.16.0.336
+
+EXERCISE
+172.16.0.0/16, 300,200,100,50,20,10 HOSTS
+HOST = 300
+BITS = 9
+NSM = 32 BITS - BITS = 32BITS - 9 = /23
+LF = 255.255.254.0
+INCREMENT = 2
+RANGE = 172.16.0.0 ----- 172.16.1.255/23 ---- 0.1 ---- 1.254 USABLE IP ADDRESS 
+        172.16.2.0 --- THIS WILL BE THE STARTING RANGE FOR 2ND HOST
+
+HOST = 200
+BITS = 8
+NSM = 32 BITS - BITS = 32 - 8 = /24
+LF = 255.255.254.0
+INCREMENT = 1
+RANGE = 172.16.2.0 ----- 172.16.2.255/24 --- 2.1 --- 2.254 USABLE IP ADDRESS
+        172.16.3.0 --- THIS WILL BE THE STARTING RANGE FOR 3RD HOST
+
+HOST  = 100
+BITS = 7
+NSM = 32BITS - BITS = 32 - 7 = /25
+LF = 255.255.255.128
+INCREMENT = 128
+RANGE = 172.16.3.0 ---- 172.16.3.127/25 --- .1 --- .127 USABLE IP ADDRESS
+        172.16.3.128 --- THIS WILL BE STARTING RANGE FOR THE 4TH HOST
+
+HOST = 50
+BITS = 6
+NSM = 32BITS - BITS = 32 - 6 = /26
+LF = 255.255.255.192
+INCREMENT = 64
+RANGE = 172.16.3.128 ----- 172.16.3.191/26 --- .129 ---- .191  USABLE IP ADDRESS
+        172.16.3.192 --- THIS WILL THE STARTING RANGE FOR NEXT HOST
+
+HOST = 20
+BITS = 5
+NSM = 32 BITS - BITS = 32 - 5 = /27
+LF = 255.255.255.224
+INCREMENT = 32
+RANGE = 172.16.3.192 --- 172.16.3.223/27 -- .193 --- .223 USABLE IP ADDRESS  
+        172.16.3.224 --- THIS WILL BE STARTING RANGE FOR NEXT HOST
+
+HOST = 10
+BITS = 4
+NSM = 32BITS - BITS = 32 - 4 = /28
+LF = 255.255.255.240
+INCREMENT = 16
+RANGE = 172.16.3.224 ---- 172.16.4.239/28 --- .225 --- .238 USABLE IP ADDRESS 
+        172.16.3.240 --- THIS WILL BE STARTING RANGE FOR NEXT HOST
+
+HOST = 2
+BITS = 2
+NSM = 32BITS - BITS = 32 - 2 = /30
+LF = 255.255.255.252
+INCREMENT = 4
+RANGE = 172.16.3.240 ---- 172.16.3.243/30 --- .241 --- .242  USABLE IP ADDRESS
+        172.16.3.244 ---- 172.16.34.247/30 --- .243 --- .246  USABLE IP ADDRESS
+        172.16.3.248 ---- 172.16.3.251/30 --- .247 --- .249  USABLE IP ADDRESS
+        172.16.4.252
